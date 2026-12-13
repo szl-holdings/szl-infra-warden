@@ -1,6 +1,6 @@
 {
   "receipt": "estate-audit-20261213",
-  "generated_utc": "2026-12-13T20:14:24Z",
+  "generated_utc": "2026-12-13T20:36:42Z",
   "scope": {
     "github_org": "szl-holdings",
     "hf_org": "SZLHOLDINGS",
@@ -13,18 +13,18 @@
   "artifacts": [
     {
       "path": "audit/2026-12-13-estate-audit.md",
-      "sha256": "c8d7433f3a4a6680ac562f5f2967b94d536ed7eefd05f0c5cc2af4d106848d8b",
-      "bytes": 7324
+      "sha256": "a153a286b12fdebe368a981ee16b23a2302140e50c98db40407051e114bfbca8",
+      "bytes": 8333
     },
     {
       "path": "audit/gap-register.json",
-      "sha256": "66239961d564468af769d7d22625a393e6beeea35b41b45796aed281f38710e4",
-      "bytes": 62673
+      "sha256": "d530576bdade3a2bd9805cb4950820ff4ff15bd00db0fe2df54c9443d2a67106",
+      "bytes": 63004
     },
     {
       "path": "audit/run_audit.sh",
-      "sha256": "a020fba1d3636917bc5e3a51f259455d0092ea6672c572fa6c3bd1ec6094a714",
-      "bytes": 3148
+      "sha256": "7451bc4771730ee3a0b83981d9a68287c3770225ae375889b930b4ba8a33ba06",
+      "bytes": 4784
     },
     {
       "path": "audit/README.md",
@@ -33,15 +33,47 @@
     }
   ],
   "reproducibility": {
-    "method": "run_audit.sh re-executed against the live GitHub API during this audit",
-    "result": "counts and all four gap sets reproduced identically",
+    "method": "run_audit.sh re-executed against the live GitHub API; the committed register is that script's output, not a hand-edited file",
+    "result": "structure, all counts and all eight gap views reproduced. Per-repo pushed_at and files are a point-in-time snapshot: between 20:14Z and 20:36Z, 12 repos gained a push and 8 changed file counts (szl-mesh 258->279).",
     "gap_sets_compared": [
       "no_readme",
+      "no_readme_live",
       "no_license_public",
+      "no_license_public_live",
+      "no_ci",
+      "no_ci_live",
+      "no_topics",
+      "no_topics_live"
+    ],
+    "counts_compared": [
+      "github_repos_total",
+      "public",
+      "private",
+      "archived",
+      "empty",
+      "stale_90d",
+      "no_readme",
+      "no_license",
       "no_ci",
       "no_topics"
     ],
+    "counts_stable_across_both_snapshots": true,
     "match": true
+  },
+  "gap_split": {
+    "intent": "full lists are the record; _live views exclude archived repos and are the remediation target",
+    "live_counts": {
+      "no_readme": 1,
+      "no_license_public": 1,
+      "no_ci": 5,
+      "no_topics": 2
+    },
+    "full_counts": {
+      "no_readme": 1,
+      "no_license_public": 8,
+      "no_ci": 17,
+      "no_topics": 13
+    }
   },
   "verified_hf_artifacts": [
     {

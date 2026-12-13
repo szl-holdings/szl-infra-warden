@@ -21,38 +21,48 @@ Any instruction that names `szlholdings` as an org resolves to nothing. Use the 
 
 One `git/trees` call per repository, 12-way parallel, **256/256 probed, 0 failures**.
 
-225 public, 31 private, 35 archived, 0 empty, 0 forks. **0 repositories stale beyond 90 days.**
+225 public, 31 private, 35 archived, 0 empty, 0 forks. **0 live repositories stale beyond 90 days**;
+the 12 repos older than the 90-day cutoff are all archived and dormant.
+
+Every gap set below is reported twice: the full list, and a `_live` view that excludes archived
+repos. The full list is the record; the `_live` view is the remediation target. They differ
+sharply, and quoting only the full counts overstates the work.
 
 This is a clean estate. The gaps are narrow and concentrated:
 
-### No README (1)
+### No README (1 full, 1 live)
 
-- `szl-mesh` — 258 files, public. Its tree is large; the absence of a README is a real defect, not an empty repo.
+- `szl-mesh` — 279 files at the 20:36:42Z snapshot, public, live. Its tree is large; the absence
+  of a README is a real defect, not an empty repo.
 
-### No LICENSE, public (8)
+### No LICENSE, public (8 full, 1 live)
 
-`szl-mesh`, `truth-router`, `szl-foundation-confirmation`, `szl-marketing-1-1`,
+Live: `szl-mesh` — a real repo with 279 files, unlicensed and public.
+
+Archived (7): `truth-router`, `szl-foundation-confirmation`, `szl-marketing-1-1`,
 `szl-brand-campaign`, `frontier-showcase`, `szl-router-control`, `terra-assurance`
 
-These are customer-facing surfaces. Absent a license, the default is all-rights-reserved,
-which contradicts an Apache-2.0 estate (see `LICENSE` in this repo).
+All seven read `files: 1`, and their `pushed_at` values fall inside a two-minute window
+(2026-12-07T03:50–03:52) — one bulk operation creating placeholders, not seven products.
+Licensing them would achieve nothing. Absent a license the default is all-rights-reserved,
+which contradicts an Apache-2.0 estate (see `LICENSE` in this repo), so `szl-mesh` does need one.
 
-### No CI (17)
+### No CI (17 full, 5 live)
 
-`szl-mesh`, `evidence-typed-formula-governance`, `fail-closed-governed-ai-services`, `cosmos`,
+Live: `szl-mesh`, `szl-pref-arena-private`, `szl-constellation-staging`, `szl-nedo`, `szl-cosmos-holo`
+
+Archived (12): `evidence-typed-formula-governance`, `fail-closed-governed-ai-services`, `cosmos`,
 `immune-lattice`, `a-11-oy.github.io`, `truth-router`, `szl-foundation-confirmation`,
 `szl-marketing-1-1`, `szl-brand-campaign`, `frontier-showcase`, `szl-router-control`,
-`terra-assurance`, `szl-pref-arena-private`, `szl-constellation-staging`, `szl-nedo`,
-`szl-cosmos-holo`
+`terra-assurance`
 
-The overlap with the no-license set is the same showcase cluster. Fixing both in one pass is
-one pass, not two.
+### No topics (13 full, 2 live)
 
-### No topics (13)
+Live: `szl-nedo`, `szl-cosmos-holo` — the only two repos failing both CI and topics.
 
-`szl-organ-integrity`, `immune-lattice`, `khipu-pages`, `a-11-oy.github.io`, `truth-router`,
-`szl-foundation-confirmation`, `szl-marketing-1-1`, `szl-brand-campaign`, `frontier-showcase`,
-`szl-router-control`, `terra-assurance`, `szl-nedo`, `szl-cosmos-holo`
+Archived (11): `szl-organ-integrity`, `immune-lattice`, `khipu-pages`, `a-11-oy.github.io`,
+`truth-router`, `szl-foundation-confirmation`, `szl-marketing-1-1`, `szl-brand-campaign`,
+`frontier-showcase`, `szl-router-control`, `terra-assurance`
 
 ## 2. Hugging Face — 234 / 89 / 92
 
@@ -161,7 +171,10 @@ does.
 ## 7. Remediation order
 
 1. Put `gate-replay` under source control (this audit ships its pins; the source is next).
-2. License + README + CI for the 8-repo showcase cluster.
-3. Topics for the 13 untagged repos.
+2. `szl-mesh`: LICENSE + README + CI — the only live repo missing all three.
+3. CI for the four other live repos: `szl-pref-arena-private`, `szl-constellation-staging`,
+   `szl-nedo`, `szl-cosmos-holo`; topics for the last two.
 4. Claim `szl-receipt-agent` on PyPI before someone else does.
 5. Kernel alignment once tooling can enumerate kernels.
+6. Decide the fate of the seven 2026-12-07 placeholder repos — unarchive, redirect or delete.
+   That is a separate, explicitly authorised change; the register records whatever answer lands.
