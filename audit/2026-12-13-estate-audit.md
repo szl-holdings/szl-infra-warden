@@ -158,8 +158,30 @@ Registered to SZL Holdings: `szl` 0.1.9, `szl-khipu` 0.2.4, `szl-evidence-core` 
 
 **`szl-receipt-agent` is unregistered** and available.
 
-Neither this session nor device `betterwithage` holds a PyPI token or `.pypirc`. Publishing is
-blocked on a credential, not on tooling (`pip` present; `twine` and `build` absent).
+### Correction: publishing needs no credential, by design
+
+An earlier version of this section said publishing was blocked on a credential. That was wrong,
+and the error was mine: I checked for a token, found none, and concluded the gate was missing
+rather than reading how the estate already ships.
+
+No API token exists anywhere in this estate *on purpose*. Releases go through GitHub Actions
+with PyPI Trusted Publishing (OIDC), under the canonical path `szl.pypi-release.v2`:
+
+1. bump `[project].version` in `pyproject.toml` on `main`;
+2. publish a GitHub Release tagged `v<version>`;
+3. `publish-pypi.yml` builds, gates, and publishes through OIDC.
+
+`szl-router` 1.2.1, `szl-serve` 0.1.0 and `a11oy-factory` 0.6.0 all carry provenance attestations
+matching that workflow and a `pypi` environment. The workflow header states the rule directly:
+*"No API token exists anywhere in this estate."* Only `SZL_PACKAGES` may be edited in that file;
+the org health audit hash-compares the rest, including
+`.github/scripts/szl_pypi_release_gate.py`.
+
+Consequence for `szl-receipt-agent`: it is not blocked by credentials, it is blocked by having no
+package. Nothing in the org declares that distribution name — the only occurrences are JSON
+Schemas under `a11oy/model_release/receipt-agent/` and this report. The name is free precisely
+because it was never built. Reserving it needs a **pending trusted publisher** registered at
+org level on pypi.org, which is an owner action and requires no code and no release.
 
 ## 6. Device boundary
 
@@ -174,7 +196,8 @@ does.
 2. `szl-mesh`: LICENSE + README + CI — the only live repo missing all three.
 3. CI for the four other live repos: `szl-pref-arena-private`, `szl-constellation-staging`,
    `szl-nedo`, `szl-cosmos-holo`; topics for the last two.
-4. Claim `szl-receipt-agent` on PyPI before someone else does.
+4. Reserve `szl-receipt-agent` at org level as a **pending trusted publisher** on pypi.org.
+   Owner action, needs no code and no release; nothing in the org builds that distribution yet.
 5. Kernel alignment once tooling can enumerate kernels.
 6. Decide the fate of the seven 2026-12-07 placeholder repos — unarchive, redirect or delete.
    That is a separate, explicitly authorised change; the register records whatever answer lands.

@@ -13,8 +13,8 @@
   "artifacts": [
     {
       "path": "audit/2026-12-13-estate-audit.md",
-      "sha256": "a153a286b12fdebe368a981ee16b23a2302140e50c98db40407051e114bfbca8",
-      "bytes": 8333
+      "sha256": "0987ff8cd2920a53373ff26631a9a70713d3428ec297de0a6863f5c8499b7280",
+      "bytes": 9786
     },
     {
       "path": "audit/gap-register.json",
@@ -119,7 +119,7 @@
   ],
   "not_performed": [
     "No Cloudflare pricing, billing or plan changes.",
-    "No PyPI publish; no credential available.",
+    "No PyPI publish; releases use GitHub OIDC trusted publishing, not API tokens.",
     "No secret values read, printed or committed."
   ]
 }
