@@ -1,0 +1,24 @@
+{
+  "artifacts": [
+    {
+      "path": "audit/2026-12-13-estate-audit.md",
+      "sha256": "c8d7433f3a4a6680ac562f5f2967b94d536ed7eefd05f0c5cc2af4d106848d8b",
+      "bytes": 7324
+    },
+    {
+      "path": "audit/gap-register.json",
+      "sha256": "66239961d564468af769d7d22625a393e6beeea35b41b45796aed281f38710e4",
+      "bytes": 62673
+    },
+    {
+      "path": "audit/run_audit.sh",
+      "sha256": "a020fba1d3636917bc5e3a51f259455d0092ea6672c572fa6c3bd1ec6094a714",
+      "bytes": 3148
+    },
+    {
+      "path": "audit/README.md",
+      "sha256": "e274cd87cbfb97084da217fc16fa71d0f021a137b41555ca082d1e17e6a960b5",
+      "bytes": 950
+    }
+  ]
+}
