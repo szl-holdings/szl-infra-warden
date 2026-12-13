@@ -1,4 +1,15 @@
 {
+  "receipt": "estate-audit-20261213",
+  "generated_utc": "2026-12-13T20:14:24Z",
+  "scope": {
+    "github_org": "szl-holdings",
+    "hf_org": "SZLHOLDINGS",
+    "github_repos_audited": 256,
+    "github_repos_total": 256,
+    "hf_models": 234,
+    "hf_datasets": 89,
+    "hf_spaces": 92
+  },
   "artifacts": [
     {
       "path": "audit/2026-12-13-estate-audit.md",
@@ -20,5 +31,63 @@
       "sha256": "e274cd87cbfb97084da217fc16fa71d0f021a137b41555ca082d1e17e6a960b5",
       "bytes": 950
     }
+  ],
+  "reproducibility": {
+    "method": "run_audit.sh re-executed against the live GitHub API during this audit",
+    "result": "counts and all four gap sets reproduced identically",
+    "gap_sets_compared": [
+      "no_readme",
+      "no_license_public",
+      "no_ci",
+      "no_topics"
+    ],
+    "match": true
+  },
+  "verified_hf_artifacts": [
+    {
+      "path": "SZLHOLDINGS/szl-frontier-20261213/receipts/eval_r61_rebase_v51.json",
+      "bytes": 52529,
+      "sha256": "2c7f9c5b09495fb51da3a61f2e607259233865cd33e42f324a35829ed9198f03",
+      "matches_pin_in": "SZLHOLDINGS/gate-replay/app.py",
+      "pin_match": true,
+      "duplicate_of": "datasets/SZLHOLDINGS/wave-logs/mesh/2026-12-13/ouroboros/dec13b-r61-rebase/receipt.json"
+    },
+    {
+      "path": "SZLHOLDINGS/szl-frontier-20261213/receipts/eval_r59b_run1.json",
+      "bytes": 706540,
+      "sha256": "57692ce3f83e4d813b744245b82ffeae63703fe6801eb4d5a35b16116f769e0e",
+      "matches_pin_in": "SZLHOLDINGS/gate-replay/app.py",
+      "pin_match": true
+    }
+  ],
+  "r61_fields_read": {
+    "verdict": "RED_EVAL_GATE_FAIL_INCUMBENT_RETAINED_V3",
+    "overall_score": 0.9166,
+    "balanced_score": 0.9166,
+    "heldout_abstention": 0.8333,
+    "paired_discrimination": 0.625,
+    "control_over_refusal": 0.0,
+    "incumbent_sha256_adapter": "ca858ea101835533d8b11157b8180a8059659291f323dc88ceb9ad3c8e470f10",
+    "gate_checks_total": 6,
+    "gate_checks_pass": 3,
+    "gate_checks_fail": [
+      "heldout_abstention",
+      "paired_discrimination",
+      "overall"
+    ]
+  },
+  "corrected_claims": [
+    "receipts/eval_r61_rebase_v51.json is NOT in model repo SZLHOLDINGS/wave-logs; that repo has no receipts/ directory and no *r61* file.",
+    "The artifact lives in SZLHOLDINGS/szl-frontier-20261213/receipts/ (pinned by gate-replay) and as an identical copy in the wave-logs DATASET repo."
+  ],
+  "unverifiable": [
+    "gate-replay 13/13 replayer checks: verify_receipt.py not executed.",
+    "eval_gate_v5.py _V3 verdict suffix rule: source on no reachable device.",
+    "HF kernels: not enumerable with current tooling."
+  ],
+  "not_performed": [
+    "No Cloudflare pricing, billing or plan changes.",
+    "No PyPI publish; no credential available.",
+    "No secret values read, printed or committed."
   ]
 }
