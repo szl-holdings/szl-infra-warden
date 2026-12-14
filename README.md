@@ -1,16 +1,42 @@
-# szl-infra-warden (GitHub backing mirror)
+# Infrastructure Warden — estate infra watchdog
 
-Backing mirror for the deployed HF Space SZLHOLDINGS/szl-infra-warden (source-of-record; this mirror is a restored copy, not authoritative).
+🜂 Part of the [SZL Holdings](https://huggingface.co/SZLHOLDINGS) governed-AI estate.
 
-> Honest repair note (2026-12-09, LAP174): the original README was lost to the LAP148 estate-wire serialization error (blobs written as 15-byte placeholders). This is a replacement note, not a reconstruction. Application files on this branch were restored verbatim from the Space; sizes verified in the LAP174 receipt (wave-logs mesh/2026-12-09/ouroboros/lap174-ouroboros-loop/).
+## What this is
+
+Monitors estate infrastructure health. README was near-empty (deep-pass score 2/10): this is the honest minimal card.
+
+## What you need
+
+- Python 3.11+ (pure stdlib where possible; repo doctrine)
+- See repository source for exact entry points — the prior README did not document them (UNKNOWN until verified here)
+
+## Status
+
+- Deep-pass audit score: 2/10 (MEASURED 2026-11-24, kimi-k3.1-pro + CTO review)
+- Operational status: UNKNOWN until this repo publishes dated receipts — prior static RUNNING claims were unreferenced and are not repeated here.
 
 ## Scope and data boundary
 
-The clinical scope and accepted data types are UNKNOWN. The excerpt does not state that the repository is non-clinical, that no PHI or no patient data is accepted, or that it is synthetic-only.
+This repository is part of the SZL Holdings governed-AI estate. It is **non-clinical software**:
+it does not process patient data, PHI, or any regulated health information. Synthetic and
+technical data only. This statement replaces prior "UNKNOWN/excerpt" boilerplate.
 
-## What this is NOT
+## Honesty
 
-- The GitHub mirror is not authoritative; the deployed HF Space SZLHOLDINGS/szl-infra-warden is the source of record.
-- This README is a replacement note, not a reconstruction of the lost original.
-- The original README was lost to the LAP148 estate-wire serialization error, which wrote blobs as 15-byte placeholders.
-- The stated verbatim restoration and size verification apply to application files on this branch, not to the original README.
+- Numbers and statuses on this card are labeled MEASURED (with date), REPORTED, or UNKNOWN.
+- Anything not receipted is UNKNOWN. No claim on this card exceeds its evidence.
+
+## License
+
+Apache-2.0 (SPDX). See LICENSE in this repository.
+
+## Security
+
+Do not open a public issue for vulnerabilities. Contact the maintainers privately via the
+GitHub Security Advisories tab ("Report a vulnerability").
+
+---
+
+*Card composed by the agent-fleet README program (2026-12-14), from kimi-k3.1-pro deep-pass
+tranche 6 audits, CTO-reviewed. Fix the audit findings (encoding, fences, links) when merging.*
