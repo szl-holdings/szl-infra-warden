@@ -1,0 +1,11 @@
+Repositories in szl-holdings carrying is_template = true
+Measured via GET /orgs/szl-holdings/repos (paginated), 2026-12-14.
+
+BEFORE the fix (2 flagged):
+  szl-repo-template        correct: it is the template
+  szl-microscopy-pilot     WRONG:   a real project, not a template
+
+AFTER the fix (1 flagged):
+  szl-repo-template        correct
+
+Root cause and effect are in README.md in this directory.
